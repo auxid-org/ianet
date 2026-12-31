@@ -35,6 +35,22 @@ macOS is tested by hand and not in CI.
 
 ## Quick start
 
+### Linking
+
+IANet has three interfaces. Which one you use depends on your compiler:
+
+| Your compiler | Interface | Link with |
+| --- | --- | --- |
+| Clang 21 or newer (22 on Windows), with C++20 or newer | C++ modules: one for each part, such as `import ianet.web;` | the same part, such as `ianet-web` |
+| Any other C++ compiler, with C++17 or newer | [ianet.hpp](include/ianet/ianet.hpp), a header-only wrapper in standard C++ | `ianet::ianet` |
+| Any C compiler, with C99 or newer | [ianet.h](include/ianet/ianet.h), a plain C header | `ianet::ianet` |
+
+The modules are the first choice, because [Auxid's validator](https://github.com/auxid-org/auxid-cli) can check the code that uses them. Clang builds them together with your program, so both need the same C++ standard.
+
+The two headers use IANet as a shared library with a C API, so your compiler and C++ standard don't have to match the ones it was built with. Building that library still takes Clang. The C++ wrapper has the names and classes of the modules, and CI tests it with GCC and Microsoft's `cl`. Use either the modules or the wrapper in one file, not both. [C and other compilers](#c-and-other-compilers) shows how to install and use it.
+
+### A first program
+
 You need CMake 3.28 or newer, Ninja, and Clang 21 or newer (22 on Windows). Other compilers can use the [C API](#c-and-other-compilers). On Windows, `ianet-crypto`, `ianet-tls` and `ianet-web` also need [NASM](https://www.nasm.us).
 
 ```cmake
